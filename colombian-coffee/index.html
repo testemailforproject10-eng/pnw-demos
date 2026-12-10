@@ -69,6 +69,39 @@ header{position:sticky;top:0;z-index:var(--z-header);background:rgba(247,228,212
 .nav-right{display:flex;align-items:center;gap:8px}
 @media (max-width:860px){.nav-links{display:none}}
 
+/* mobile menu: hamburger + drop-down sheet under the header */
+.menu-btn{display:none;width:44px;height:44px;flex:none;border-radius:999px;border:1.5px solid rgba(23,22,26,.35);background:transparent;color:var(--ink);
+  place-items:center;cursor:pointer;font-size:22px;transition:background-color .25s var(--ease),border-color .25s var(--ease),transform .2s var(--ease)}
+.menu-btn:hover{border-color:var(--ink);background:rgba(23,22,26,.04)}
+.menu-btn:active{transform:scale(.94)}
+.menu-btn .ph-x,.menu-btn[aria-expanded=true] .ph-list{display:none}
+.menu-btn[aria-expanded=true] .ph-x{display:block}
+.menu-btn[aria-expanded=true]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.mpanel{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);
+  box-shadow:0 30px 50px -30px rgba(60,32,14,.45);max-height:calc(100dvh - 66px);overflow-y:auto;overscroll-behavior:contain;
+  padding:8px var(--gut) 24px;opacity:0;visibility:hidden;transform:translateY(-8px);
+  transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s}
+.mpanel.open{opacity:1;visibility:visible;transform:none}
+.mlinks{display:grid}
+.mlinks a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 2px;border-bottom:1px solid var(--line);
+  font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.02em;line-height:1.1;text-decoration:none;
+  opacity:0;transform:translateY(8px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.mlinks a .ph{font-size:22px;color:var(--mut)}
+.mpanel.open .mlinks a{opacity:1;transform:none}
+.mpanel.open .mlinks a:nth-child(2){transition-delay:50ms}
+.mpanel.open .mlinks a:nth-child(3){transition-delay:100ms}
+.mlinks a:active{background:var(--bg-2)}
+.macts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.macts .btn{width:100%}
+.msocial{display:flex;gap:8px;margin-top:10px}
+.msocial .btn{flex:1}
+.minfo{margin-top:18px;font-size:14px;color:var(--mut);line-height:1.5}
+.minfo b{color:var(--ink);font-weight:600}
+body.menu-open{overflow:hidden}
+@media (max-width:860px){.menu-btn{display:grid}}
+@media (min-width:861px){.mpanel{display:none}}
+@media (max-width:400px){.brand{font-size:18px;gap:8px}.mark{width:34px;height:34px;font-size:13px}.nav-right .btn-sm{padding:0 12px}}
+
 /* buttons: all pills */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:999px;border:1.5px solid transparent;
   font:600 16px/1 var(--body);text-decoration:none;white-space:nowrap;cursor:pointer;
@@ -265,7 +298,24 @@ footer{padding:40px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid 
     <div class="nav-right">
       <button class="btn btn-line btn-sm" id="lang" type="button" aria-label="Cambiar a español / Switch to English"><span data-l="en">Español</span><span data-l="es">English</span></button>
       <a class="btn btn-sun btn-sm order" href="https://www.doordash.com/store/colombian-coffee---2799-w-lewis-st-pasco-52308039/" target="_blank" rel="noopener"><span data-l="en">Order online</span><span data-l="es">Pide en línea</span></a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i><i class="ph ph-x" aria-hidden="true"></i></button>
     </div>
+  </div>
+  <div class="mpanel" id="mpanel">
+    <nav class="mlinks" aria-label="Mobile">
+      <a href="#drinks"><span><span data-l="en">Drinks</span><span data-l="es">Bebidas</span></span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+      <a href="#menu"><span><span data-l="en">Menu</span><span data-l="es">Menú</span></span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+      <a href="#visit"><span><span data-l="en">Visit</span><span data-l="es">Visítanos</span></span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+    </nav>
+    <div class="macts">
+      <a class="btn btn-ink" href="tel:+15095912473"><i class="ph ph-phone" aria-hidden="true"></i><span data-l="en">Call</span><span data-l="es">Llamar</span></a>
+      <a class="btn btn-sun" href="https://www.doordash.com/store/colombian-coffee---2799-w-lewis-st-pasco-52308039/" target="_blank" rel="noopener"><i class="ph ph-bag" aria-hidden="true"></i><span data-l="en">Order online</span><span data-l="es">Pide en línea</span></a>
+    </div>
+    <div class="msocial">
+      <a class="btn btn-line btn-sm" href="https://www.instagram.com/col.ombiancoffee27/" target="_blank" rel="noopener"><i class="ph ph-instagram-logo" aria-hidden="true"></i>Instagram</a>
+      <a class="btn btn-line btn-sm" href="https://www.facebook.com/profile.php?id=61596645073708" target="_blank" rel="noopener"><i class="ph ph-facebook-logo" aria-hidden="true"></i>Facebook</a>
+    </div>
+    <p class="minfo"><b>2799 W Lewis St, Pasco</b><br><span data-l="en">5:00 am to 5:30 pm</span><span data-l="es">5:00 am a 5:30 pm</span></p>
   </div>
 </header>
 
@@ -463,6 +513,20 @@ footer{padding:40px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid 
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
     items.forEach(function(el){io.observe(el)});
   }else items.forEach(function(el){el.classList.add('in')});
+
+  /* Mobile menu: toggle, close on link tap, Escape, outside tap, or widening past the breakpoint */
+  var mbtn=document.getElementById('menu-btn'), panel=document.getElementById('mpanel');
+  function setMenu(open){
+    mbtn.setAttribute('aria-expanded',open?'true':'false');
+    mbtn.setAttribute('aria-label',open?(body.classList.contains('es')?'Cerrar menú':'Close menu'):'Menu');
+    panel.classList.toggle('open',open);
+    body.classList.toggle('menu-open',open);
+  }
+  mbtn.addEventListener('click',function(){setMenu(mbtn.getAttribute('aria-expanded')!=='true')});
+  panel.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open')){setMenu(false);mbtn.focus()}});
+  document.addEventListener('click',function(e){if(panel.classList.contains('open')&&!panel.contains(e.target)&&!mbtn.contains(e.target))setMenu(false)});
+  window.matchMedia('(min-width:861px)').addEventListener('change',function(m){if(m.matches)setMenu(false)});
 
   /* Bottom action bar stays hidden while the hero buttons are on screen */
   var bar=document.getElementById('abar'), acts=document.getElementById('hero-acts');

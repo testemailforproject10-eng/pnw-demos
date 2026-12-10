@@ -202,6 +202,35 @@ footer a{color:var(--ink)}
 .quote-band .pole{height:46px;width:14px;border-radius:7px}
 .fine{color:var(--mut);font-size:14px;margin-top:22px;max-width:70ch}
 @media (max-width:860px){.tag{position:static;align-self:flex-start;order:-1;margin-bottom:-6px}.team{grid-template-columns:1fr}.barber.owner{grid-row:auto}.quote-band{grid-template-columns:auto 1fr}.quote-band .btn{grid-column:1/-1}}
+/* menu panel */
+.menu-btn{display:none;width:44px;height:44px;border-radius:var(--r-sm);border:1px solid #4a4d55;background:transparent;color:var(--ink);cursor:pointer;
+  place-items:center;transition:border-color .2s,background-color .2s,transform .15s}
+.menu-btn:hover{border-color:var(--ink)}
+.menu-btn:active{transform:scale(.96)}
+.menu-btn svg{width:22px;height:22px}
+@media (max-width:900px){.menu-btn{display:grid}}
+.mpanel{position:fixed;inset:0;z-index:60;display:flex;justify-content:flex-end;visibility:hidden;pointer-events:none}
+.mpanel.open{visibility:visible;pointer-events:auto}
+.mpanel .scrim{position:absolute;inset:0;background:rgba(10,10,12,.6);opacity:0;transition:opacity .25s}
+.mpanel.open .scrim{opacity:1}
+.mpanel .sheet{position:relative;width:min(88vw,380px);height:100%;background:var(--bg);border-left:1px solid var(--line);
+  display:flex;flex-direction:column;padding:16px 22px max(22px,env(safe-area-inset-bottom));overflow-y:auto;
+  transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.mpanel.open .sheet{transform:none}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-bottom:18px}
+.sheet-top .kicker{margin:0}
+.mlinks{list-style:none;padding:0;border-top:1px solid var(--line)}
+.mlinks a{display:flex;justify-content:space-between;align-items:center;padding:14px 2px;border-bottom:1px solid var(--line);text-decoration:none;
+  font-family:var(--display);font-weight:800;font-size:34px;text-transform:uppercase;line-height:1;transition:color .2s,padding .2s}
+.mlinks a::after{content:"→";font-family:var(--body);font-size:20px;color:var(--mut);transition:transform .2s}
+.mlinks a:hover,.mlinks a[aria-current=page]{color:var(--red)}
+.mlinks a:hover::after{transform:translateX(4px)}
+.mlinks a small{font-family:var(--body);font-size:13px;font-weight:500;text-transform:none;color:var(--mut);margin-left:auto;margin-right:12px}
+.mactions{display:grid;gap:8px;margin-top:22px}
+.mactions .btn{width:100%}
+.minfo{margin-top:auto;padding-top:22px;color:var(--mut);font-size:14px;line-height:1.5}
+.minfo b{color:var(--ink);font-weight:500}
+body.locked{overflow:hidden}
 /* mobile call */
 .float{display:none}
 @media (max-width:640px){
@@ -253,9 +282,39 @@ footer a{color:var(--ink)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
         (509) 901-0955
       </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
     </div>
   </div>
 </header>
+
+<div class="mpanel" id="mpanel" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="sheet-top">
+      <p class="kicker"><span data-l="en">Menu</span><span data-l="es">Menú</span></p>
+      <button class="menu-btn" type="button" data-close aria-label="Close menu" style="display:grid">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul class="mlinks">
+      <li><a href="index.html#services"><span data-l="en">Prices</span><span data-l="es">Precios</span></a></li>
+      <li><a href="index.html#gallery"><span data-l="en">Our work</span><span data-l="es">Trabajos</span></a></li>
+      <li><a href="barbers.html" aria-current="page"><span data-l="en">Barbers</span><span data-l="es">Barberos</span></a></li>
+      <li><a href="index.html#visit"><span data-l="en">Hours &amp; map</span><span data-l="es">Horario y mapa</span></a></li>
+    </ul>
+    <div class="mactions">
+      <a class="btn btn-red" href="tel:+15099010955"><span data-l="en">Call (509) 901-0955</span><span data-l="es">Llamar (509) 901-0955</span></a>
+      <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=New%20York%20Barber%20Shop%203%2C%201532%20W%20Sylvester%20St%2C%20Pasco%2C%20WA%2099301" target="_blank" rel="noopener"><span data-l="en">Get directions</span><span data-l="es">Cómo llegar</span></a>
+      <a class="btn btn-line" href="https://booksy.com/en-us/1351719_new-york-barber-shop-3_barber-shop_39131_pasco" target="_blank" rel="noopener"><span data-l="en">Book on Booksy</span><span data-l="es">Reservar en Booksy</span></a>
+      <button class="btn btn-line" type="button" data-lang><span data-l="en">Ver en español</span><span data-l="es">View in English</span></button>
+    </div>
+    <p class="minfo"><b>1532 W Sylvester St, Pasco, WA 99301</b><br>
+      <span data-l="en">Mon–Sat 10 am–7 pm · Sun 9 am–5 pm · Walk-ins $20</span><span data-l="es">Lun–Sáb 10 am–7 pm · Dom 9 am–5 pm · Sin cita $20</span></p>
+  </div>
+</div>
+
 
 <main id="main">
   <section class="page-head" aria-labelledby="team-title">
@@ -411,6 +470,25 @@ footer a{color:var(--ink)}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
     items.forEach(function(el){io.observe(el)});
   } else items.forEach(function(el){el.classList.add('in')});
+})();
+
+(function(){
+  var p=document.getElementById('mpanel'), open=document.querySelector('header .menu-btn'), last=null;
+  if(!p||!open) return;
+  function set(on){
+    p.classList.toggle('open',on); p.setAttribute('aria-hidden',on?'false':'true');
+    open.setAttribute('aria-expanded',on?'true':'false'); document.body.classList.toggle('locked',on);
+    if(on){last=document.activeElement; setTimeout(function(){var f=p.querySelector('.mlinks a'); if(f) f.focus()},60)}
+    else if(last){last.focus()}
+  }
+  open.addEventListener('click',function(){set(true)});
+  p.addEventListener('click',function(e){
+    if(e.target.closest('[data-close]')) set(false);
+    else if(e.target.closest('.mlinks a')) set(false);
+    else if(e.target.closest('[data-lang]')){var b=document.getElementById('lang'); if(b) b.click()}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('open')) set(false)});
+  window.addEventListener('resize',function(){if(innerWidth>900&&p.classList.contains('open')) set(false)});
 })();
 </script>
 </body>

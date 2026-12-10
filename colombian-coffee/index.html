@@ -61,7 +61,7 @@ body.es [data-l=en],body:not(.es) [data-l=es]{display:none}
 /* header */
 header{position:sticky;top:0;z-index:var(--z-header);background:rgba(247,228,212,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;text-decoration:none;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.01em}
 .mark{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-size:14px;letter-spacing:.02em;flex:none}
 .nav-links{display:flex;gap:28px;font-size:15px;font-weight:500}
 .nav-links a{text-decoration:none;color:var(--mut);transition:color .2s}
@@ -100,7 +100,7 @@ header{position:sticky;top:0;z-index:var(--z-header);background:rgba(247,228,212
 body.menu-open{overflow:hidden}
 @media (max-width:860px){.menu-btn{display:grid}}
 @media (min-width:861px){.mpanel{display:none}}
-@media (max-width:400px){.brand{font-size:18px;gap:8px}.mark{width:34px;height:34px;font-size:13px}.nav-right .btn-sm{padding:0 12px}}
+@media (max-width:400px){.brand{font-size:17px;gap:8px}.mark{width:34px;height:34px;font-size:13px}.nav-right .btn-sm{padding:0 12px}}
 
 /* buttons: all pills */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:999px;border:1.5px solid transparent;

@@ -159,6 +159,10 @@ footer a{color:var(--ink)}
 .barber:hover{border-color:#41454d;transform:translateY(-2px)}
 .barber.owner{grid-row:span 2;background:linear-gradient(160deg,#24262b 0%,var(--bg-2) 55%)}
 .barber .top{display:flex;align-items:center;gap:18px}
+.work{margin:-6px 0 0;border-radius:10px;overflow:hidden;position:relative}
+.work img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.barber:hover .work img{transform:scale(1.03)}
+.work figcaption{position:absolute;left:10px;bottom:10px;background:rgba(22,23,26,.82);padding:4px 10px;border-radius:var(--r-sm);font-size:12px}
 .mono{flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;
   font-family:var(--display);font-weight:900;font-size:32px;letter-spacing:.02em;color:var(--ink);
   background:radial-gradient(circle,var(--bg) 0 calc(50% - 6px),transparent calc(50% - 5px)),
@@ -250,6 +254,10 @@ footer a{color:var(--ink)}
               <p class="role"><span data-l="en">Owner · Master barber</span><span data-l="es">Dueño · Maestro barbero</span></p>
             </div>
           </div>
+          <figure class="work">
+            <img src="img/interior.jpg" width="1100" height="1956" loading="lazy" style="aspect-ratio:16/8;object-position:50% 58%" alt="The shop floor at New York Barber Shop 3: barber chairs and stations under a hexagon LED ceiling">
+            <figcaption><span data-l="en">Shop #3 on W Sylvester St</span><span data-l="es">Barbería #3 en la W Sylvester St</span></figcaption>
+          </figure>
           <p class="bio">
             <span data-l="en">Rafael opened shop number three on W Sylvester St so the west side of Pasco would have a clean, bright place to get cut without driving across town. Fifteen years behind the chair, and he still takes walk-ins himself most days. Known for skin fades that hold their shape for weeks and beards lined up straight.</span>
             <span data-l="es">Rafael abrió la tercera barbería en la W Sylvester St para que el lado oeste de Pasco tuviera un lugar limpio y bonito para cortarse sin cruzar la ciudad. Lleva quince años detrás de la silla y todavía atiende sin cita casi todos los días. Conocido por sus skin fades que duran semanas y barbas bien delineadas.</span>
@@ -278,6 +286,10 @@ footer a{color:var(--ink)}
               <p class="role"><span data-l="en">Barber · @junior.blenzz</span><span data-l="es">Barbero · @junior.blenzz</span></p>
             </div>
           </div>
+          <figure class="work">
+            <img src="img/junior-drop-fade.jpg" width="1000" height="562" loading="lazy" alt="Drop fade with a full beard by Junior, from his Booksy profile">
+            <figcaption><span data-l="en">Junior's work, from his Booksy page</span><span data-l="es">Trabajo de Junior, de su página de Booksy</span></figcaption>
+          </figure>
           <p class="bio">
             <span data-l="en">Junior takes appointments online, so you can skip the wait and lock in a time that works for you. Walk-ins are welcome too.</span>
             <span data-l="es">Junior acepta citas en línea, así no tiene que esperar y puede elegir la hora que mejor le quede. También se aceptan clientes sin cita.</span>

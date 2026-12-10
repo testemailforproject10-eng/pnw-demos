@@ -265,6 +265,25 @@ footer a{color:var(--ink)}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 html:not(.js) .rv{opacity:1;transform:none}
+/* hero: shop photo as full-bleed background */
+.hero{min-height:calc(100dvh - 104px);isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.02)}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(22,23,26,.96) 0%,rgba(22,23,26,.86) 38%,rgba(22,23,26,.35) 72%,rgba(22,23,26,.15) 100%),
+             linear-gradient(0deg,var(--bg) 0%,rgba(22,23,26,0) 30%)}
+.hero>.wrap{width:100%}
+.hero-grid{grid-template-columns:minmax(0,640px);padding-block:clamp(56px,8vw,110px)}
+.hero h1{text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.hero .lede{color:#dcd9d2}
+.hero .status{background:rgba(29,31,35,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hero .act:not(.act-main){background:rgba(29,31,35,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media (max-width:860px){
+  .hero{min-height:calc(100svh - 96px);align-items:end}
+  .hero-bg img{object-position:50% 30%}
+  .hero-bg::after{background:linear-gradient(180deg,rgba(22,23,26,.25) 0%,rgba(22,23,26,.55) 32%,rgba(22,23,26,.93) 58%,var(--bg) 100%)}
+  .hero-grid{padding-block:120px 22px}
+}
 /* menu panel */
 .menu-btn{display:none;width:44px;height:44px;border-radius:var(--r-sm);border:1px solid #4a4d55;background:transparent;color:var(--ink);cursor:pointer;
   place-items:center;transition:border-color .2s,background-color .2s,transform .15s}
@@ -447,6 +466,9 @@ body.locked{overflow:hidden}
 
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-bg">
+      <img src="img/interior.jpg" width="1100" height="1956" alt="Inside New York Barber Shop 3: black barber chairs and stations under a hexagon LED ceiling" fetchpriority="high">
+    </div>
     <div class="wrap hero-grid">
       <div>
         <p class="status" id="status" role="status">
@@ -484,15 +506,6 @@ body.locked{overflow:hidden}
             <small><span data-l="en">on Booksy</span><span data-l="es">en Booksy</span></small>
           </a>
         </div>
-      </div>
-      <div class="hero-photos">
-        <figure class="hp-1">
-          <img src="img/interior.jpg" width="1100" height="1956" alt="Inside New York Barber Shop 3: black barber chairs and stations under a hexagon LED ceiling" fetchpriority="high">
-          <span class="hp-tag"><span data-l="en">The shop floor</span><span data-l="es">Nuestro local</span></span>
-        </figure>
-        <figure class="hp-2">
-          <img src="img/skin-fade-beard.jpg" width="1000" height="1334" alt="Side view of a skin fade with a lined-up full beard">
-        </figure>
       </div>
     </div>
   </section>

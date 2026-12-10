@@ -245,6 +245,38 @@ footer{padding:40px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid 
   .js .hero .rv{transition-delay:calc(var(--i,0) * 90ms)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* hero: trailer photo as full-bleed background */
+.hero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;
+  min-height:calc(100svh - 66px - 50px);padding-block:120px 44px;color:var(--on-ink)}
+.hero-grid{display:block;width:100%}
+.hero-grid>div:first-child{position:relative;z-index:1;max-width:640px}
+.hero-art{position:absolute;inset:0;z-index:-1;padding:0;max-width:none}
+.hero-art .main{height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.hero-art .main img{object-position:42% 50%}
+.hero-art .inset{display:none}
+.hero-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(23,22,26,.15) 0%,rgba(23,22,26,.25) 35%,rgba(23,22,26,.82) 72%,rgba(23,22,26,.92) 100%)}
+.hero h1,.hero .rating{color:var(--on-ink)}
+.hero .sub{color:#eadbcd}
+.hero .rating .ph-fill{color:var(--sun)}
+.hero .btn-ink{background:var(--sun);color:var(--ink)}
+.hero .btn-ink:hover{background:var(--sun-d)}
+.hero .btn-line{color:var(--on-ink);border-color:rgba(247,228,212,.55);background:rgba(23,22,26,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+@media (min-width:901px){
+  .hero{align-items:center;min-height:min(86svh,820px);padding-block:80px}
+  .hero-art .main img{object-position:60% 55%}
+  .hero-art::after{background:linear-gradient(90deg,rgba(23,22,26,.92) 0%,rgba(23,22,26,.8) 38%,rgba(23,22,26,.25) 62%,rgba(23,22,26,.05) 85%)}
+}
+@media (max-width:900px){.hero-art{max-width:none}}
+/* mobile: photo fills the top of the screen and fades into the trailer's black under the text */
+@media (max-width:900px){
+  .hero{padding-block:0 28px;min-height:calc(100svh - 116px)}
+  .hero-art{background:var(--ink)}
+  .hero-art .main{height:64%}
+  .hero-art .main img{object-position:46% 60%}
+  .hero-art::after{background:linear-gradient(180deg,rgba(23,22,26,0) 0%,rgba(23,22,26,0) 30%,rgba(23,22,26,.75) 52%,var(--ink) 64%)}
+  .hero .rating{margin-bottom:14px}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -325,15 +357,15 @@ footer{padding:40px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid 
       <div>
         <a class="rating rv" style="--i:0" href="https://www.google.com/maps/search/?api=1&amp;query=Colombian+coffee%2C+2799+W+Lewis+St%2C+Pasco%2C+WA+99301" target="_blank" rel="noopener">
           <i class="ph-fill ph-star" aria-hidden="true"></i>
-          <span data-l="en">5.0 on Google · 14 reviews</span><span data-l="es">5.0 en Google · 14 reseñas</span>
+          <span data-l="en">5.0 on Google</span><span data-l="es">5.0 en Google</span>
         </a>
         <h1 id="hero-title" class="rv" style="--i:1">
           <span data-l="en">A little taste of <em>Colombia</em>, right here in Pasco.</span>
           <span data-l="es">Un pedacito de <em>Colombia</em>, aquí en Pasco.</span>
         </h1>
         <p class="sub rv" style="--i:2">
-          <span data-l="en">Tinto, lattes, limonadas and energy drinks, made to order at our black coffee trailer on W Lewis St.</span>
-          <span data-l="es">Tinto, lattes, limonadas y bebidas energéticas, hechas al momento en nuestro tráiler negro en W Lewis St.</span>
+          <span data-l="en">Tinto, lattes, limonadas and energy drinks, made to order.</span>
+          <span data-l="es">Tinto, lattes, limonadas y bebidas energéticas, hechas al momento.</span>
         </p>
         <div class="ctas rv" style="--i:3" id="hero-acts">
           <a class="btn btn-ink" href="https://www.google.com/maps/dir/?api=1&amp;destination=Colombian%20coffee%2C%202799%20W%20Lewis%20St%2C%20Pasco%2C%20WA%2099301" target="_blank" rel="noopener"><i class="ph ph-navigation-arrow" aria-hidden="true"></i><span data-l="en">Get directions</span><span data-l="es">Cómo llegar</span></a>

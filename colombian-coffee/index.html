@@ -277,6 +277,12 @@ footer{padding:40px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid 
   .hero-art::after{background:linear-gradient(180deg,rgba(23,22,26,0) 0%,rgba(23,22,26,0) 30%,rgba(23,22,26,.75) 52%,var(--ink) 64%)}
   .hero .rating{margin-bottom:14px}
 }
+/* hero: tilted photo card of her at the window */
+.hero-pop{position:absolute;z-index:1;margin:0;aspect-ratio:1;border-radius:var(--r);overflow:hidden;border:5px solid var(--bg);
+  background:var(--bg-3);box-shadow:0 24px 48px -18px rgba(0,0,0,.65);rotate:3deg}
+.hero-pop img{width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){.hero-pop{top:18px;right:16px;width:120px;border-width:4px}}
+@media (min-width:901px){.hero-pop{right:max(var(--gut),calc((100vw - 1240px) / 2 + var(--gut)));bottom:64px;width:200px}}
 </style>
 <script type="application/ld+json">
 {
@@ -377,6 +383,7 @@ footer{padding:40px 0 48px;color:var(--mut);font-size:14px;border-top:1px solid 
         <figure class="inset"><img src="img/window.jpg" width="1200" height="870" loading="lazy" alt="Smiling at the walk-up window of the Colombian Coffee trailer"></figure>
       </div>
     </div>
+    <figure class="hero-pop rv" style="--i:4"><img src="img/window-close.jpg" width="400" height="400" alt="Smiling at the walk-up window of the Colombian Coffee trailer, holding a coffee and an iced drink"></figure>
   </section>
 
   <section id="drinks" aria-labelledby="drinks-title">

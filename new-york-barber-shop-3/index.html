@@ -210,12 +210,16 @@ h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size
 
 /* barbers */
 .team{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(16px,3vw,32px);align-items:center;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,32px)}
-.team>img{width:clamp(72px,9vw,110px);height:clamp(72px,9vw,110px);border-radius:16px;object-fit:cover}
+.faces{display:flex}
+.face{width:clamp(56px,7vw,84px);height:clamp(56px,7vw,84px);border-radius:50%;object-fit:cover;border:3px solid var(--bg-2);flex:none}
+.face+.face{margin-left:-16px}
+.face.mono{display:grid;place-items:center;background:var(--bg);color:var(--ink);font-family:var(--display);font-weight:900;font-size:clamp(20px,2.4vw,28px);
+  box-shadow:inset 0 0 0 3px var(--red)}
 .team h2{font-size:clamp(30px,4vw,48px)}
 .team p:not(.kicker){color:var(--mut);margin-top:8px;max-width:48ch;font-size:16px;line-height:1.5}
 .team .book-cta{margin-top:0}
 @media (max-width:760px){
-  .team{grid-template-columns:auto 1fr}
+  .team{grid-template-columns:1fr}
   .team .book-cta{grid-column:1/-1}
   .team .book-cta .btn{flex:1 1 auto}
 }
@@ -317,10 +321,10 @@ html:not(.js) .rv{opacity:1;transform:none}
   ],
   "potentialAction": {
     "@type": "ReserveAction",
-    "name": "Book with Junior on Booksy",
+    "name": "Book on Booksy",
     "target": {
       "@type": "EntryPoint",
-      "urlTemplate": "https://booksy.com/en-us/1478719_junior-blenzz_barber-shop_39131_pasco",
+      "urlTemplate": "https://booksy.com/en-us/1351719_new-york-barber-shop-3_barber-shop_39131_pasco",
       "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]
     },
     "result": { "@type": "Reservation", "name": "Barber appointment" }
@@ -335,7 +339,7 @@ html:not(.js) .rv{opacity:1;transform:none}
   },
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "Appointments with Junior (Booksy)",
+    "name": "Appointments on Booksy",
     "url": "https://booksy.com/en-us/1478719_junior-blenzz_barber-shop_39131_pasco",
     "itemListElement": [
       { "@type": "Offer", "price": "30", "priceCurrency": "USD", "itemOffered": { "@type": "Service", "name": "Male haircut" } },
@@ -397,8 +401,8 @@ html:not(.js) .rv{opacity:1;transform:none}
           <span data-l="es"><strong>$20</strong> sin cita, todos los días</span>
         </p>
         <p class="lede">
-          <span data-l="en">Clean fades, sharp tapers, beard work and hair designs. No appointment needed, or book ahead with Junior.</span>
-          <span data-l="es">Fades limpios, tapers bien marcados, barbas y diseños. No necesita cita, o reserve con Junior.</span>
+          <span data-l="en">Clean fades, sharp tapers, beard work and hair designs. No appointment needed, or book online.</span>
+          <span data-l="es">Fades limpios, tapers bien marcados, barbas y diseños. No necesita cita, o reserve en línea.</span>
         </p>
         <a class="addr-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=New%20York%20Barber%20Shop%203%2C%201532%20W%20Sylvester%20St%2C%20Pasco%2C%20WA%2099301" target="_blank" rel="noopener">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
@@ -415,10 +419,10 @@ html:not(.js) .rv{opacity:1;transform:none}
             <b><span data-l="en">Directions</span><span data-l="es">Cómo llegar</span></b>
             <small>Google Maps</small>
           </a>
-          <a class="act" href="https://booksy.com/en-us/1478719_junior-blenzz_barber-shop_39131_pasco" target="_blank" rel="noopener">
+          <a class="act" href="https://booksy.com/en-us/1351719_new-york-barber-shop-3_barber-shop_39131_pasco" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M9 15l2 2 4-4"/></svg>
             <b><span data-l="en">Book</span><span data-l="es">Reservar</span></b>
-            <small><span data-l="en">with Junior</span><span data-l="es">con Junior</span></small>
+            <small><span data-l="en">on Booksy</span><span data-l="es">en Booksy</span></small>
           </a>
         </div>
       </div>
@@ -466,10 +470,9 @@ html:not(.js) .rv{opacity:1;transform:none}
         </div>
         <div class="rv">
           <div class="book-head">
-            <img src="img/junior.jpg" width="300" height="300" alt="Junior, barber at New York Barber Shop 3" loading="lazy">
             <div>
-              <h3><span data-l="en">Book with Junior</span><span data-l="es">Cita con Junior</span></h3>
-              <p><span data-l="en">Appointment prices when you book Junior on Booksy</span><span data-l="es">Precios con cita al reservar con Junior en Booksy</span></p>
+              <h3><span data-l="en">Appointments</span><span data-l="es">Con cita</span></h3>
+              <p><span data-l="en">Current Booksy prices for an appointment. Ask about other barbers' rates.</span><span data-l="es">Precios actuales en Booksy para una cita. Pregunte por las tarifas de los demás barberos.</span></p>
             </div>
           </div>
           <ul class="plist">
@@ -480,7 +483,7 @@ html:not(.js) .rv{opacity:1;transform:none}
             <li><span><span data-l="en">Haircut + eyebrows</span><span data-l="es">Corte + cejas</span></span><span class="p"><small><span data-l="en">from</span><span data-l="es">desde</span></small>$35</span></li>
           </ul>
           <div class="book-cta">
-            <a class="btn btn-red" href="https://booksy.com/en-us/1478719_junior-blenzz_barber-shop_39131_pasco" target="_blank" rel="noopener"><span data-l="en">Book Junior on Booksy</span><span data-l="es">Reservar con Junior en Booksy</span></a>
+            <a class="btn btn-red" href="https://booksy.com/en-us/1351719_new-york-barber-shop-3_barber-shop_39131_pasco" target="_blank" rel="noopener"><span data-l="en">Book on Booksy</span><span data-l="es">Reservar en Booksy</span></a>
           </div>
         </div>
       </div>
@@ -514,15 +517,19 @@ html:not(.js) .rv{opacity:1;transform:none}
   <section id="barbers" aria-labelledby="team-title">
     <div class="wrap">
       <div class="team rv">
-        <img src="img/junior.jpg" width="300" height="300" alt="Junior, barber at New York Barber Shop 3" loading="lazy">
+        <div class="faces" aria-hidden="true">
+          <span class="face mono">RO</span>
+          <img class="face" src="img/junior.jpg" width="300" height="300" alt="" loading="lazy">
+          <span class="face mono">DC</span>
+        </div>
         <div>
           <p class="kicker"><span data-l="en">The team</span><span data-l="es">El equipo</span></p>
           <h2 id="team-title"><span data-l="en">Meet the barbers</span><span data-l="es">Los barberos</span></h2>
-          <p><span data-l="en">Walk in and take the next open chair, or book ahead with Junior.</span><span data-l="es">Pase y tome la próxima silla libre, o reserve con Junior.</span></p>
+          <p><span data-l="en">The owner and his barbers. Walk in and take the next open chair, or ask for your barber by name.</span><span data-l="es">El dueño y sus barberos. Pase y tome la próxima silla libre, o pida a su barbero por nombre.</span></p>
         </div>
         <div class="book-cta">
           <a class="btn btn-red" href="barbers.html"><span data-l="en">Meet the barbers</span><span data-l="es">Conozca a los barberos</span> <span aria-hidden="true">→</span></a>
-          <a class="btn btn-line" href="https://booksy.com/en-us/1478719_junior-blenzz_barber-shop_39131_pasco" target="_blank" rel="noopener"><span data-l="en">Book Junior</span><span data-l="es">Reservar con Junior</span></a>
+          <a class="btn btn-line" href="https://booksy.com/en-us/1351719_new-york-barber-shop-3_barber-shop_39131_pasco" target="_blank" rel="noopener"><span data-l="en">Book online</span><span data-l="es">Reservar en línea</span></a>
         </div>
       </div>
     </div>
@@ -585,7 +592,7 @@ html:not(.js) .rv{opacity:1;transform:none}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>
     <span data-l="en">Directions</span><span data-l="es">Llegar</span>
   </a>
-  <a href="https://booksy.com/en-us/1478719_junior-blenzz_barber-shop_39131_pasco" target="_blank" rel="noopener">
+  <a href="https://booksy.com/en-us/1351719_new-york-barber-shop-3_barber-shop_39131_pasco" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
     <span data-l="en">Book</span><span data-l="es">Reservar</span>
   </a>
